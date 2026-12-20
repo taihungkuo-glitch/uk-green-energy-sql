@@ -1,0 +1,33 @@
+# Downloaded source data and local databases
+data/raw/
+data/processed/
+*.sqlite
+*.sqlite3
+*.db
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS and editor files
+.DS_Store
+.vscode/
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+
+# Temporary files and backups
+*.log
+*.tmp
+*.bak
+*.backup
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
