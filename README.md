@@ -86,9 +86,16 @@ Wind and solar year-on-year comparisons in this table use average power to accou
 - **Frequency:** Half-hourly
 - **Total observations:** 35,088
 
-The dataset includes electricity generation by source, renewable and fossil fuel totals, electricity imports and carbon intensity.
+The dataset includes electricity generation by source,
+renewable and fossil fuel totals, electricity imports
+and carbon intensity.
 
 [Historic Generation Mix and Carbon Intensity](https://www.neso.energy/data-portal/historic-generation-mix)
+
+**Data version:** The analytical outputs included in this
+repository were first published on 20 December 2026.
+NESO may revise historical measurements, so regenerated
+outputs may differ from the published snapshot.
 
 ## Data Quality Assessment
 
@@ -178,6 +185,10 @@ Raw source data and local SQLite database files are excluded from Git tracking a
 
 ## Reproducing the Analysis
 
+The workflow was developed and tested using Python 3.14
+on macOS. The primary Python dependency versions are
+specified in `requirements.txt` to support reproducibility.
+
 ### 1. Install dependencies
 
 ```bash
@@ -196,7 +207,14 @@ python scripts/build_database.py
 python scripts/run_all_queries.py
 ```
 
-The batch workflow executes all seven analytical queries and checks their expected output sizes.
+The batch workflow executes all seven analytical queries
+and validates their expected output sizes.
+
+Automated data-quality checks verify annual observation
+counts, timestamp coverage, duplicate records, irregular
+intervals, missing measurements and invalid generation values.
+
+The workflow stops if validation fails.
 
 ### 4. Generate visualisations
 
